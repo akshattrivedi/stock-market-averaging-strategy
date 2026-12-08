@@ -1,0 +1,16 @@
+{
+  "strategy": {
+    "initial_quantity": 100,
+    "decline_fraction": 0.2,
+    "target_return": 0.1,
+    "max_additional_buys": 5,
+    "buy_fee_rate": 0.001,
+    "sell_fee_rate": 0.001,
+    "slippage_rate": 0.002
+  },
+  "portfolio": {
+    "total_capital_limit": 1000000.0,
+    "max_position_weight": 0.2,
+    "max_concurrent_positions": 5
+  }
+}

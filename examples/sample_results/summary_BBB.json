@@ -1,0 +1,31 @@
+{
+  "status": "exited",
+  "start_date": "2024-01-01",
+  "end_date": "2024-01-04",
+  "exit_date": "2024-01-04",
+  "exit_fill_price": 56.0,
+  "additional_buys": 0,
+  "shares_open": 0,
+  "total_buy_cash_outlay": 5000.0,
+  "average_cost": null,
+  "last_close": 56.0,
+  "open_market_value": 0.0,
+  "unrealized_pnl": 0.0,
+  "target_exit_market_price": null,
+  "realized_pnl": 600.0,
+  "realized_return": 0.12,
+  "max_position_market_value_drawdown": 0.04,
+  "max_capital_committed": 5000.0,
+  "symbol": "BBB",
+  "buy_hold_benchmark": {
+    "start_date": "2024-01-01",
+    "end_date": "2024-01-04",
+    "shares": 100,
+    "invested": 5000.0,
+    "ending_value": 5600.0,
+    "net_proceeds": 5600.0,
+    "pnl": 600.0,
+    "return": 0.12
+  },
+  "strategy_vs_buy_hold_return_diff": 0.0
+}

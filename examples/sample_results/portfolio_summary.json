@@ -1,0 +1,33 @@
+{
+  "symbols_tested": 2,
+  "total_portfolio_capital_limit": 300000.0,
+  "per_position_cap": 150000.0,
+  "max_concurrent_positions": 2,
+  "peak_simultaneous_committed_capital": 51280.0,
+  "portfolio_equity_peak_to_trough_drawdown": 0.0324,
+  "max_observed_concurrent_positions": 2,
+  "concurrent_position_limit_breached": false,
+  "positions_exited": 2,
+  "positions_open_at_end": 0,
+  "symbols": {
+    "AAA": {
+      "status": "exited",
+      "additional_buys": 3,
+      "capital": 51280.0,
+      "shares_open": 0,
+      "realized_return": 0.107644,
+      "unrealized_pnl": 0.0,
+      "buy_hold_return": -0.29
+    },
+    "BBB": {
+      "status": "exited",
+      "additional_buys": 0,
+      "capital": 5000.0,
+      "shares_open": 0,
+      "realized_return": 0.12,
+      "unrealized_pnl": 0.0,
+      "buy_hold_return": 0.12
+    }
+  },
+  "accounting_note": "Each symbol receives a static capital slot capped at the lower of max_position_weight times portfolio capital or portfolio capital divided by symbol count. Portfolio equity includes realized P&L plus open-position mark-to-market. Concurrent-position limit is monitored and reported, not used to reorder or suppress same-day symbol entries; this is not an event-driven cash allocator."
+}

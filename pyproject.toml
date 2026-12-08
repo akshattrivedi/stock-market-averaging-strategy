@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nse-averaging-down-research"
+version = "2.0.0"
+description = "Multi-symbol NSE backtesting and portfolio risk toolkit for a doubling-quantity averaging strategy"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+india = ["yfinance>=0.2.40", "pandas>=2.0"]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

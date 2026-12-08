@@ -1,0 +1,31 @@
+{
+  "status": "exited",
+  "start_date": "2024-01-01",
+  "end_date": "2024-01-05",
+  "exit_date": "2024-01-05",
+  "exit_fill_price": 71.0,
+  "additional_buys": 3,
+  "shares_open": 0,
+  "total_buy_cash_outlay": 51280.0,
+  "average_cost": null,
+  "last_close": 71.0,
+  "open_market_value": 0.0,
+  "unrealized_pnl": 0.0,
+  "target_exit_market_price": null,
+  "realized_pnl": 5520.0,
+  "realized_return": 0.107644,
+  "max_position_market_value_drawdown": 0.0,
+  "max_capital_committed": 51280.0,
+  "symbol": "AAA",
+  "buy_hold_benchmark": {
+    "start_date": "2024-01-01",
+    "end_date": "2024-01-05",
+    "shares": 100,
+    "invested": 10000.0,
+    "ending_value": 7100.0,
+    "net_proceeds": 7100.0,
+    "pnl": -2900.0,
+    "return": -0.29
+  },
+  "strategy_vs_buy_hold_return_diff": 0.397644
+}
