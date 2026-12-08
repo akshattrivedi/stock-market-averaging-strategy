@@ -36,6 +36,7 @@ Run `make check` before calling any code change done.
 - **Trade-log events:** `initial_buy`, `average_buy`, `full_exit`, `blocked_position_cap` (logged every bar the cap blocks a triggered buy) and `blocked_max_rounds` (logged once, the first bar a trigger is hit after the last allowed round).
 - **Changing engine maths changes outputs.** Behaviour changes fail `make check`. Regenerate `examples/sample_results/` only when the change is intended, and say so.
 - **Buy-and-hold benchmark** matches quantity, not capital, and runs to the strategy's exit date or the data end.
+- **Position cap is the lower of** `strategy.max_capital` (Config default 150,000 if omitted) and `total_capital_limit * max_position_weight`. `portfolio_summary.json`'s `per_position_cap` shows only the second, so check `max_capital` too. With `initial_quantity: 100`, stocks above roughly ₹830 cannot fit even the first averaging buy under a 1.5 lakh cap; scale `initial_quantity` to the price (`--set initial_quantity=10`).
 
 ## Data rules
 
