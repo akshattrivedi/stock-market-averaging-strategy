@@ -2,3 +2,8 @@ sample_output/
 __pycache__/
 .venv/
 *.egg-info/
+*.py[cod]
+.pytest_cache/
+results/
+data/nse/
+.DS_Store
