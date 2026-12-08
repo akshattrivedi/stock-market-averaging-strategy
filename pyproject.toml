@@ -13,10 +13,22 @@ dependencies = []
 india = ["yfinance>=0.2.40", "pandas>=2.0"]
 
 [dependency-groups]
-dev = ["pytest>=7.0"]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.17.6",
+]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.ruff]
+line-length = 110
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+# Scripts and tests put src/ on sys.path before importing the package.
+per-file-ignores = { "scripts/*.py" = ["E402"], "tests/*.py" = ["E402"] }

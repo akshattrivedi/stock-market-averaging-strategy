@@ -1,6 +1,6 @@
 ---
 name: averaging-down-strategy
-description: Analyze and simulate the 20%-step-down, doubling-additional-share averaging strategy with a 10% whole-position exit target, finite averaging rounds and capital limits.
+description: Use when asked to explain, calculate, simulate or judge the averaging-down strategy (buy more after each 20% fall, doubling quantities, sell everything at +10%) for any stock or ETF, including "run it for <SYMBOL>" requests.
 ---
 
 # Averaging-Down Strategy Analyst
@@ -39,7 +39,7 @@ With fees/slippage, solve target price from net sell proceeds after costs.
 5. Report completed averaging rounds, capital committed, shares, average cost, exit status, return, max drawdown, time in position and blocked orders.
 6. Compare with buy-and-hold using same start date, initial quantity and comparable exit/end date.
 7. For multi-stock tests, report individual results and aggregate portfolio exposure; do not rank stocks solely by profit without drawdown and capital context.
-8. Stress-test multiple start dates, higher friction, max-round limits and adverse securities.
+8. Stress-test multiple start dates, higher friction, max-round limits and adverse securities. A single backtest is one buy-sell cycle from the first date only, so always run `scripts/sweep_starts.py` too, once with the base config and again with `--set` overrides (for example `--set buy_fee_rate=0.003 --set slippage_rate=0.005`, `--set target_return=0.05`, `--set max_additional_buys=2`).
 9. Clearly distinguish hypothetical scenario arithmetic from historical backtest results.
 
 ## Risk and instrument checks
@@ -56,8 +56,9 @@ Never promise a 10% profit, describe this as safe, or imply backtests predict fu
 
 ## Repository
 
-Use:
-- `python scripts/fetch_nse_data.py` for Yahoo Finance `.NS` downloads (optional dependency).
-- `python scripts/backtest_portfolio.py` for multi-symbol portfolio tests.
-- `python scripts/backtest.py` for a single CSV.
-- `python -m unittest discover -s tests -v` for tests.
+Run everything through uv (see `CLAUDE.md`):
+- `uv run python scripts/fetch_nse_data.py` for Yahoo Finance `.NS` downloads (needs `uv sync --extra india`).
+- `uv run python scripts/backtest_portfolio.py` for portfolio tests (one or many symbols).
+- `uv run python scripts/backtest.py` for a single CSV with a flat strategy config.
+- `uv run python scripts/sweep_starts.py` for the start-date stress test.
+- `make test` for tests.

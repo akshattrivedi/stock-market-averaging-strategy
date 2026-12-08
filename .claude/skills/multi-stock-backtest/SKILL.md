@@ -1,6 +1,6 @@
 ---
 name: multi-stock-backtest
-description: Run and interpret multi-symbol backtests of the averaging-down strategy across NSE instruments, including buy-and-hold comparisons and portfolio aggregation.
+description: Use when running or interpreting backtests of the averaging-down strategy on one or more NSE symbols, including buy-and-hold comparisons, start-date sweeps and portfolio aggregation.
 ---
 
 # Multi-Stock Backtesting
@@ -12,7 +12,13 @@ description: Run and interpret multi-symbol backtests of the averaging-down stra
 - Initial quantity per symbol or a documented allocation method.
 
 ## Run
-Use `scripts/backtest_portfolio.py --data-dir <dir> --symbols SYMBOL1,SYMBOL2 --config config/india_example.json --output results`.
+`uv run python scripts/backtest_portfolio.py --data-dir data/nse --symbols SYMBOL1,SYMBOL2 --config config/india_example.json --output results/<name>`
+
+Then, for each symbol of interest:
+
+`uv run python scripts/sweep_starts.py --csv data/nse/<SYMBOL>.csv --config config/india_example.json --output results/<symbol>_sweep`
+
+The engine runs one buy-sell cycle per symbol and never re-enters after an exit, so a single run only describes the first start date. The sweep reruns it from the first trading day of every month and writes `sweep.csv` plus `sweep_summary.json`.
 
 ## Interpretation
 For each symbol, inspect:
@@ -20,7 +26,7 @@ For each symbol, inspect:
 - strategy return and buy-and-hold return
 - whether the target exit occurred
 - holding period, max drawdown and open exposure
-- capital-limit or concurrent-position rejections
+- blocked orders: `blocked_position_cap` (capital limit) and `blocked_max_rounds` (round limit reached while the next trigger was hit; logged once)
 
 At portfolio level inspect:
 - simultaneous committed capital

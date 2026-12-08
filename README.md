@@ -18,7 +18,9 @@ A complete research repository for testing a rule-based averaging strategy acros
 - **Buy-and-hold benchmark:** compares the strategy against holding the initial purchase quantity from the same first date through the same exit/end date.
 - **Trading frictions:** configurable buy/sell fees and slippage as simplified percentage assumptions.
 - **Reports:** per-symbol trades, daily equity curves, benchmark comparison, portfolio summary, rejected buys and risk-limit events.
-- **Claude Code skills:** strategy analyst, NSE data preparation, multi-stock research/backtesting, and portfolio risk review.
+- **Start-date stress test:** rerun the strategy from every month's first trading day, with optional overrides for costs, target, rounds and capital.
+- **Data provenance:** downloads drop zero-volume placeholder rows and record provider, dates and every dropped row.
+- **Claude Code ready:** `CLAUDE.md` plus four project skills (data preparation, strategy analysis, backtesting, risk review). See [docs/CLAUDE_SKILLS.md](docs/CLAUDE_SKILLS.md).
 
 ## Quick start
 
@@ -28,6 +30,7 @@ This project uses [uv](https://docs.astral.sh/uv/) to manage Python (3.13, pinne
 uv sync --extra india            # or: make install
 uv run python -m unittest discover -s tests -v   # or: make test
 make sample                      # backtest the bundled sample data
+make check                       # lint + tests + sample must match examples/sample_results
 ```
 
 `uv run` uses the project's `.venv`, so there is nothing to activate. The `india` extra adds yfinance and pandas, which are only needed to download data.
@@ -57,9 +60,24 @@ uv run python scripts/backtest_portfolio.py \
 
 ```bash
 uv run python scripts/backtest.py \
-  --csv data/sample_prices.csv \
+  --csv data/sample_prices/AAA.csv \
   --config config/example.json \
   --output results/single
+```
+
+### 4. Stress-test start dates
+
+A backtest is one buy-sell cycle from the first date; the engine does not re-enter after selling. To see how the strategy fares across market conditions, rerun it from the first trading day of every month:
+
+```bash
+uv run python scripts/sweep_starts.py \
+  --csv data/nse/SILVERBEES.csv \
+  --config config/india_example.json \
+  --output results/silverbees_sweep
+
+# same, with harsher assumptions (repeat --set as needed)
+uv run python scripts/sweep_starts.py --csv data/nse/SILVERBEES.csv --config config/india_example.json \
+  --set buy_fee_rate=0.003 --set sell_fee_rate=0.003 --set slippage_rate=0.005 --output results/silverbees_costly
 ```
 
 ## Output files
@@ -70,6 +88,8 @@ uv run python scripts/backtest.py \
 - `trades_<SYMBOL>.csv` — all buys, exits and blocked orders
 - `equity_<SYMBOL>.csv` — per-symbol daily position values
 - `summary_<SYMBOL>.json` — per-symbol metrics
+- `<SYMBOL>.provenance.json` — written next to each downloaded CSV: provider, dates, dropped rows
+- `sweep.csv`, `sweep_summary.json` — one row per start month, and totals (from `sweep_starts.py`)
 
 ## Data format
 

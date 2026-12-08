@@ -1,12 +1,14 @@
-# Claude Code skills
+# Claude Code setup
 
-This repository bundles four project skills under `.claude/skills/`:
+Open Claude Code at the repository root. It reads `CLAUDE.md` (commands, layout, rules) and discovers four project skills under `.claude/skills/`:
 
-- `averaging-down-strategy`: core strategy math, simulations and investment-risk framing.
-- `nse-market-data`: NSE symbol mapping, CSV validation and Yahoo Finance data adapter.
-- `multi-stock-backtest`: multi-symbol testing and buy-and-hold comparisons.
-- `portfolio-risk-review`: capital allocation, concentration, drawdown and adverse-case review.
+| Skill | Use it for |
+|---|---|
+| `/nse-market-data` | Confirming a symbol, downloading prices, checking data quality and provenance |
+| `/averaging-down-strategy` | Explaining the strategy, its maths, and judging a backtest |
+| `/multi-stock-backtest` | Running backtests and start-date sweeps on one or more symbols |
+| `/portfolio-risk-review` | Capital committed, blocked orders, open losses, sensitivity tests |
 
-Claude Code discovers project skills from `.claude/skills/` when opened at this repository root. Invoke the relevant slash command, for example `/multi-stock-backtest`.
+A request such as "run the strategy for SILVERBEES" uses all four in order: data, then backtest and sweep, then strategy and risk interpretation.
 
-The skills guide analysis and tool usage; they do not independently provide market data, place orders or guarantee results.
+The skills guide analysis and tool usage. They do not provide market data on their own, place orders or guarantee results.
