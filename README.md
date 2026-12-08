@@ -22,19 +22,20 @@ A complete research repository for testing a rule-based averaging strategy acros
 
 ## Quick start
 
-Python 3.10+ recommended.
+This project uses [uv](https://docs.astral.sh/uv/) to manage Python (3.13, pinned in `.python-version`) and dependencies (locked in `uv.lock`).
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -e ".[india]"
-python -m unittest discover -s tests -v
+uv sync --extra india            # or: make install
+uv run python -m unittest discover -s tests -v   # or: make test
+make sample                      # backtest the bundled sample data
 ```
+
+`uv run` uses the project's `.venv`, so there is nothing to activate. The `india` extra adds yfinance and pandas, which are only needed to download data.
 
 ### 1. Download NSE data
 
 ```bash
-python scripts/fetch_nse_data.py \
+uv run python scripts/fetch_nse_data.py \
   --symbols RELIANCE,TCS,INFY,HDFCBANK \
   --start 2020-01-01 --end 2025-12-31 \
   --output data/nse
@@ -45,7 +46,7 @@ The adapter queries Yahoo Finance symbols such as `RELIANCE.NS`. Yahoo Finance i
 ### 2. Run a multi-stock portfolio backtest
 
 ```bash
-python scripts/backtest_portfolio.py \
+uv run python scripts/backtest_portfolio.py \
   --data-dir data/nse \
   --symbols RELIANCE,TCS,INFY,HDFCBANK \
   --config config/india_example.json \
@@ -55,7 +56,7 @@ python scripts/backtest_portfolio.py \
 ### 3. Run a single CSV
 
 ```bash
-python scripts/backtest.py \
+uv run python scripts/backtest.py \
   --csv data/sample_prices.csv \
   --config config/example.json \
   --output results/single

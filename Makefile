@@ -1,6 +1,9 @@
-PYTHON ?= python3
+PYTHON ?= uv run python
 
-.PHONY: test sample
+.PHONY: install test sample
+install:
+	uv sync --extra india
+
 test:
 	$(PYTHON) -m unittest discover -s tests -v
 

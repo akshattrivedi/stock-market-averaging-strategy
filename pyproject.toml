@@ -11,6 +11,8 @@ dependencies = []
 
 [project.optional-dependencies]
 india = ["yfinance>=0.2.40", "pandas>=2.0"]
+
+[dependency-groups]
 dev = ["pytest>=7.0"]
 
 [tool.setuptools]
